@@ -1,0 +1,252 @@
+{
+    "esasim": {
+        "kind": "blueprint",
+        "flow_id": 152
+    },
+    "name": "5 · Test with new objects",
+    "description": "You choose an object it never learned on and how it lies on the belt; the robot sees it, grasps it and puts it in the bin, live.",
+    "published_version": 3,
+    "updated": "2026-12-01 18:23:58",
+    "graph": {
+        "nodes": [
+            {
+                "id": "robot",
+                "type": "project-assets",
+                "x": -640,
+                "y": -5,
+                "params": {
+                    "files": "ur5e_visual_parts.npz"
+                },
+                "title": "The UR5e's shapes (what the camera sees)"
+            },
+            {
+                "id": "belt",
+                "type": "project-assets",
+                "x": -640,
+                "y": 189,
+                "params": {
+                    "files": "models/simple_rubber_conveyor.glb"
+                },
+                "title": "Your conveyor model"
+            },
+            {
+                "id": "test",
+                "type": "ws-intelliman-picking-ur-4-finger-gripp",
+                "x": -140,
+                "y": 40,
+                "params": {
+                    "mode": "Test with new objects",
+                    "accelerator": "CPU",
+                    "worlds": 1,
+                    "minutes": 15,
+                    "driver": "The learned policy",
+                    "pace": 1,
+                    "drop_cm": 25,
+                    "autoplay": "Yes",
+                    "idle": 2,
+                    "objects": "New objects only",
+                    "belt_drawing": "Its own materials (3D file)",
+                    "seed": 1
+                },
+                "title": "Test with new objects"
+            },
+            {
+                "id": "tel",
+                "type": "telemetry",
+                "x": 300,
+                "y": 132,
+                "params": {
+                    "interval": 0.5,
+                    "channels": "cell,events,camera_picture,test,touch",
+                    "keep": 300
+                },
+                "title": "Live cell"
+            },
+            {
+                "id": "view",
+                "type": "scene-3d",
+                "x": 1180,
+                "y": -200,
+                "params": {
+                    "scene": "models/cell.scene.json",
+                    "quality": "high",
+                    "overlay": true,
+                    "controls": "select object Banana,Stepped cone,Drill,Pear,Spray can,U block,Plank,Flat egg,Duck,Torch,Z block,Pill bottle\nselect pose upright,on its side,tumbled\nslider turned 0 179 30 1\nslider speed 5 10 8 1\nbutton Put it on the belt\nbutton Finish now",
+                    "control_channel": "control"
+                },
+                "title": "The test (3D)"
+            },
+            {
+                "id": "camview",
+                "type": "ws-camera-picture",
+                "x": 1500,
+                "y": -20,
+                "params": {
+                    "channel": "camera_picture",
+                    "pixels": "smooth"
+                },
+                "title": "What the camera sees"
+            },
+            {
+                "id": "touchg",
+                "type": "gauge-view",
+                "x": 1180,
+                "y": 420,
+                "params": {
+                    "fields": "touch.f1_n,touch.f2_n,touch.f3_n,touch.f4_n,touch.pads_n,touch.belts_n,touch.grip_n",
+                    "style": "bar",
+                    "min": 0,
+                    "max": 40,
+                    "unit": "N",
+                    "decimals": 1
+                },
+                "title": "Force per finger (pad + belt), pads, belts"
+            },
+            {
+                "id": "score",
+                "type": "gauge-view",
+                "x": 1180,
+                "y": 121,
+                "params": {
+                    "fields": "test.trials,test.grasped,test.placed,test.placed_pct",
+                    "style": "number",
+                    "decimals": 0
+                },
+                "title": "Score"
+            },
+            {
+                "id": "table",
+                "type": "table-view",
+                "x": 300,
+                "y": -99,
+                "params": [],
+                "title": "Trials"
+            }
+        ],
+        "edges": [
+            {
+                "id": "robot.files>test.policy",
+                "from": {
+                    "node": "robot",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "test",
+                    "port": "policy"
+                }
+            },
+            {
+                "id": "belt.files>test.conveyor",
+                "from": {
+                    "node": "belt",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "test",
+                    "port": "conveyor"
+                }
+            },
+            {
+                "id": "test.telemetry>tel.from",
+                "from": {
+                    "node": "test",
+                    "port": "telemetry"
+                },
+                "to": {
+                    "node": "tel",
+                    "port": "from"
+                }
+            },
+            {
+                "id": "tel.stream>view.data",
+                "from": {
+                    "node": "tel",
+                    "port": "stream"
+                },
+                "to": {
+                    "node": "view",
+                    "port": "data"
+                }
+            },
+            {
+                "id": "tel.stream>camview.images",
+                "from": {
+                    "node": "tel",
+                    "port": "stream"
+                },
+                "to": {
+                    "node": "camview",
+                    "port": "images"
+                }
+            },
+            {
+                "id": "tel.stream>score.data",
+                "from": {
+                    "node": "tel",
+                    "port": "stream"
+                },
+                "to": {
+                    "node": "score",
+                    "port": "data"
+                }
+            },
+            {
+                "id": "tel.stream>touchg.data",
+                "from": {
+                    "node": "tel",
+                    "port": "stream"
+                },
+                "to": {
+                    "node": "touchg",
+                    "port": "data"
+                }
+            },
+            {
+                "id": "test.curve>table.data",
+                "from": {
+                    "node": "test",
+                    "port": "curve"
+                },
+                "to": {
+                    "node": "table",
+                    "port": "data"
+                }
+            }
+        ],
+        "notes": [],
+        "dash": {
+            "items": {
+                "view": {
+                    "x": 0,
+                    "y": 0,
+                    "w": 6,
+                    "h": 21
+                },
+                "table": {
+                    "x": 6,
+                    "y": 13,
+                    "w": 6,
+                    "h": 13
+                },
+                "score": {
+                    "x": 6,
+                    "y": 10,
+                    "w": 6,
+                    "h": 3
+                },
+                "camview": {
+                    "x": 6,
+                    "y": 0,
+                    "w": 6,
+                    "h": 10
+                },
+                "touchg": {
+                    "x": 0,
+                    "y": 21,
+                    "w": 6,
+                    "h": 3
+                }
+            }
+        }
+    }
+}

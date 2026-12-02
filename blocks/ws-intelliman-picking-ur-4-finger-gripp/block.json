@@ -1,0 +1,261 @@
+{
+    "id": "ws-intelliman-picking-ur-4-finger-gripp",
+    "version": "1",
+    "name": "IntelliMan picking (UR + 4-finger gripper)",
+    "category": "Simulation",
+    "icon": "robot-arm",
+    "side": "backend",
+    "customizable": true,
+    "summary": "A UR5e with the IntelliMan four-finger gripper (compliant rubber-belt fingers, tactile pads; in the physics, with collisions) learns to see fruit and objects dropped on a moving conveyor, reach, grasp",
+    "help": "Conveyor: Learn to see (the camera network), then Learn to reach, Learn to grasp and Learn to place (PPO on thousands of cells at once with MuJoCo Warp on an NVIDIA GPU, or MuJoCo on the CPU), Combine a round (several workers' policies averaged), Test with new objects (objects it never learned on, chosen in the 3D view). Make the 3D models writes the robot, the objects, the conveyor and the scene for the project's assets. Apples: pick from the tree runs the apple trellis (each apple on a stem that comes away when pulled hard enough, less once turned on its stem) with the scripted picker, in real time for the 3D view (channel tree), each pick a row of apples.csv; Apples: make the 3D models writes models/orchard.scene.json.",
+    "inputs": [
+        {
+            "id": "policy",
+            "label": "Policies",
+            "type": "files",
+            "many": true,
+            "optional": true,
+            "formats": [
+                "pt",
+                "py",
+                "3mf",
+                "npz",
+                "gz"
+            ],
+            "help": "Camera networks and policies to carry on from, test or combine (those left on the machine by earlier runs are found by themselves); the arm's look (ur5e_visual_parts.npz: Universal Robots' UR5e visual"
+        },
+        {
+            "id": "conveyor",
+            "label": "Conveyor model",
+            "type": "files",
+            "optional": true,
+            "formats": [
+                "glb"
+            ],
+            "help": "Make the 3D models: a conveyor 3D file (.glb), fitted to the simulated belt and drawn in place of the boxes"
+        }
+    ],
+    "outputs": [
+        {
+            "id": "policy",
+            "label": "Network",
+            "type": "files",
+            "formats": [
+                "pt"
+            ],
+            "help": "grasp_see_<date>.pt (Learn to see) or grasp_<stage>_<date>_<success>.pt with the camera network it used; Combine a round: the combined policy"
+        },
+        {
+            "id": "curve",
+            "label": "Learning curve",
+            "type": "table",
+            "formats": [
+                "csv"
+            ],
+            "help": "see.csv, reach.csv, grasp.csv, place.csv, test.csv (one row per trial) or apples.csv (one row per apple)"
+        },
+        {
+            "id": "models",
+            "label": "3D models",
+            "type": "files",
+            "formats": [
+                "gz",
+                "json",
+                "glb",
+                "wav"
+            ],
+            "help": "Make the 3D models: ur_intelliman.robot.json.gz (the UR5e and the gripper) and belt_objects.robot.json.gz, the scene and its files; Apples: make the 3D models: orchard.scene.json"
+        }
+    ],
+    "params": [
+        {
+            "key": "mode",
+            "label": "What to do",
+            "type": "select",
+            "default": "Learn to reach",
+            "options": [
+                "Learn to see",
+                "Learn to reach",
+                "Learn to grasp",
+                "Learn to place",
+                "Combine a round",
+                "Test with new objects",
+                "Make the 3D models",
+                "Apples: pick from the tree",
+                "Apples: make the 3D models"
+            ]
+        },
+        {
+            "key": "accelerator",
+            "label": "Run on",
+            "type": "select",
+            "default": "auto",
+            "options": [
+                "auto",
+                "NVIDIA GPU",
+                "CPU"
+            ],
+            "help": "auto: the NVIDIA GPU when there is one (MuJoCo Warp), else the CPU. NVIDIA GPU: only workers that have one"
+        },
+        {
+            "key": "round_task",
+            "label": "Task in a round",
+            "type": "number",
+            "default": 0,
+            "min": 0,
+            "max": 32,
+            "help": "0: learns alone. 1, 2, 3...: one of the Learn nodes of a multi-worker round (all start from the policy wired in; task 1 drives the 3D view); a Combine a round node averages them"
+        },
+        {
+            "key": "worlds",
+            "label": "Cells learning at once",
+            "type": "number",
+            "default": 1024,
+            "min": 1,
+            "max": 16384,
+            "help": "Each cell is a belt, an object, the UR5e with the gripper and the camera. On an 8 GB GPU 1024 learn faster than 2048 (CPU: at most 256)"
+        },
+        {
+            "key": "minutes",
+            "label": "Minutes",
+            "type": "number",
+            "default": 60,
+            "min": 1,
+            "max": 1440
+        },
+        {
+            "key": "training",
+            "label": "Training",
+            "type": "select",
+            "default": "Continue",
+            "options": [
+                "Continue",
+                "Start over"
+            ],
+            "help": "Continue carries on from the best policy of this stage (or the stage before)"
+        },
+        {
+            "key": "live_cell",
+            "label": "Live cell while learning",
+            "type": "select",
+            "default": "No",
+            "options": [
+                "No",
+                "Yes"
+            ],
+            "help": "Yes: one extra cell plays the policy in real time for the 3D view. It shares the process with the learning and slows it down several times; No: the 3D view replays episodes of the learning cells instead"
+        },
+        {
+            "key": "replay_every",
+            "label": "Replay every (s)",
+            "type": "number",
+            "default": 20
+        },
+        {
+            "key": "driver",
+            "label": "Test: who drives",
+            "type": "select",
+            "default": "The learned policy",
+            "options": [
+                "The learned policy",
+                "The scripted controller"
+            ],
+            "help": "The scripted controller: the teacher the policy learns from (the same camera network and touch sensors, its steps written by hand); it can run before the camera network has learned"
+        },
+        {
+            "key": "pace",
+            "label": "Test pace (1 = real time)",
+            "type": "number",
+            "default": 1,
+            "help": "0: as fast as it can"
+        },
+        {
+            "key": "drop_cm",
+            "label": "Test: drop height (cm)",
+            "type": "number",
+            "default": 25,
+            "min": 0,
+            "max": 80,
+            "help": "How high above the belt the chosen object is let go"
+        },
+        {
+            "key": "autoplay",
+            "label": "Test: pick objects when idle",
+            "type": "select",
+            "default": "Yes",
+            "options": [
+                "Yes",
+                "No"
+            ]
+        },
+        {
+            "key": "idle",
+            "label": "Test: idle before it picks (s)",
+            "type": "number",
+            "default": 8
+        },
+        {
+            "key": "objects",
+            "label": "Test objects",
+            "type": "select",
+            "default": "New objects only",
+            "options": [
+                "New objects only",
+                "All objects"
+            ]
+        },
+        {
+            "key": "belt_drawing",
+            "label": "Belt drawn",
+            "type": "select",
+            "default": "Flat colours (3D file)",
+            "options": [
+                "Its own materials (3D file)",
+                "Flat colours (3D file)",
+                "Boxes"
+            ],
+            "help": "Its own materials: the 3D view draws the conveyor's file itself, textures and all (wire it to Conveyor model; needs a 3D view with scene models). Flat colours: baked into the objects model by Make the 3D models."
+        },
+        {
+            "key": "belt_texture",
+            "label": "Belt texture",
+            "type": "text",
+            "default": "",
+            "help": "A picture of the project's assets laid on the belt and scrolled with it. Used by Make the 3D models (Flat colours)."
+        },
+        {
+            "key": "seed",
+            "label": "Seed",
+            "type": "number",
+            "default": 1
+        }
+    ],
+    "hardware": [
+        "cpu",
+        "nvidia"
+    ],
+    "hardware_by": {
+        "param": "accelerator",
+        "map": {
+            "CPU": [
+                "cpu"
+            ],
+            "NVIDIA GPU": [
+                "nvidia"
+            ],
+            "auto": [
+                "cpu"
+            ]
+        }
+    },
+    "packages": [
+        "torch",
+        "mujoco>=3.3",
+        "mujoco-warp",
+        "warp-lang",
+        "numpy"
+    ],
+    "esasim": {
+        "version": 49
+    }
+}

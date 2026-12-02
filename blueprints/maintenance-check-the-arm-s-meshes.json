@@ -1,0 +1,49 @@
+{
+    "esasim": {
+        "kind": "blueprint",
+        "flow_id": 156
+    },
+    "name": "Maintenance · Check the arm's meshes",
+    "description": "Renders the UR's 3MF shaded three ways to find what spoils its look.",
+    "published_version": 1,
+    "updated": "2026-12-01 15:53:25",
+    "graph": {
+        "nodes": [
+            {
+                "id": "robot",
+                "type": "project-assets",
+                "x": -300,
+                "y": 0,
+                "params": {
+                    "files": "models/eSeries_UR3e.3mf"
+                },
+                "title": "The UR's shapes"
+            },
+            {
+                "id": "check",
+                "type": "ws-intelliman-arm-mesh-check",
+                "x": 100,
+                "y": 0,
+                "params": [],
+                "title": "Check the arm's meshes"
+            }
+        ],
+        "edges": [
+            {
+                "id": "robot.files>check.in",
+                "from": {
+                    "node": "robot",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "check",
+                    "port": "in"
+                }
+            }
+        ],
+        "notes": [],
+        "dash": {
+            "items": []
+        }
+    }
+}

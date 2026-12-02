@@ -1,0 +1,140 @@
+{
+    "esasim": {
+        "kind": "blueprint",
+        "flow_id": 153
+    },
+    "name": "Maintenance · Rebuild the 3D models",
+    "description": "An empty grid: drag blocks from the menu.",
+    "published_version": 5,
+    "updated": "2026-12-01 17:08:56",
+    "graph": {
+        "nodes": [
+            {
+                "id": "belt",
+                "type": "project-assets",
+                "x": -320,
+                "y": 260,
+                "params": {
+                    "files": "models/simple_rubber_conveyor.glb"
+                },
+                "title": "Your conveyor model"
+            },
+            {
+                "id": "robot",
+                "type": "project-assets",
+                "x": -320,
+                "y": 100,
+                "params": {
+                    "files": "ur5e_visual_parts.npz"
+                },
+                "title": "The UR5e's look (Universal Robots' own visual meshes)"
+            },
+            {
+                "id": "grip",
+                "type": "project-assets",
+                "x": -320,
+                "y": -220,
+                "params": {
+                    "files": "intelliman_gripper_parts.npz"
+                },
+                "title": "The gripper's CAD meshes"
+            },
+            {
+                "id": "camera",
+                "type": "project-assets",
+                "x": -320,
+                "y": -60,
+                "params": {
+                    "files": "models/game-ready_security_camera.glb"
+                },
+                "title": "Your camera model (security camera)"
+            },
+            {
+                "id": "models",
+                "type": "ws-intelliman-picking-ur-4-finger-gripp",
+                "x": 220,
+                "y": 20,
+                "params": {
+                    "mode": "Make the 3D models",
+                    "accelerator": "CPU",
+                    "belt_drawing": "Its own materials (3D file)"
+                },
+                "title": "Make the 3D models",
+                "keep": {
+                    "folder": "models",
+                    "ports": [
+                        "models"
+                    ]
+                }
+            },
+            {
+                "id": "orchard",
+                "type": "ws-intelliman-picking-ur-4-finger-gripp",
+                "x": 220,
+                "y": 300,
+                "params": {
+                    "mode": "Apples: make the 3D models",
+                    "accelerator": "CPU",
+                    "seed": 1
+                },
+                "title": "The apple orchard's scene",
+                "keep": {
+                    "folder": "models",
+                    "ports": [
+                        "models"
+                    ]
+                }
+            }
+        ],
+        "edges": [
+            {
+                "id": "robot.files>models.policy",
+                "from": {
+                    "node": "robot",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "models",
+                    "port": "policy"
+                }
+            },
+            {
+                "id": "grip.files>models.policy",
+                "from": {
+                    "node": "grip",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "models",
+                    "port": "policy"
+                }
+            },
+            {
+                "id": "camera.files>models.policy",
+                "from": {
+                    "node": "camera",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "models",
+                    "port": "policy"
+                }
+            },
+            {
+                "id": "belt.files>models.conveyor",
+                "from": {
+                    "node": "belt",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "models",
+                    "port": "conveyor"
+                }
+            }
+        ],
+        "notes": [],
+        "dash": {
+            "items": []
+        }
+    }
+}

@@ -1,0 +1,323 @@
+{
+ "format": "esasim.scene/2",
+ "title": "Conveyor grasping",
+ "units": "m",
+ "up": "z",
+ "renderer": {
+  "bloom": {
+   "strength": 0.35,
+   "radius": 0.5,
+   "threshold": 0.85
+  }
+ },
+ "data": {
+  "delay": 1.5,
+  "smooth": 0.1,
+  "events": "events"
+ },
+ "environment": {
+  "sky": "space",
+  "ground": {
+   "type": "none"
+  }
+ },
+ "lights": [
+  {
+   "type": "sun",
+   "intensity": 3.2,
+   "color": "#fff3e2",
+   "elevation": 55,
+   "azimuth": 70,
+   "bias": -0.0004,
+   "normal_bias": 0.004,
+   "extent": 2.5
+  }
+ ],
+ "models": [
+  {
+   "id": "floor",
+   "model": "models/floor.glb",
+   "up": "z",
+   "position": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "arm",
+   "model": "models/ur_intelliman.robot.json.gz",
+   "position": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotation": [
+    0,
+    0,
+    90.0
+   ],
+   "joints": "@cell.arm",
+   "angle_units": "rad"
+  },
+  {
+   "id": "objects",
+   "model": "models/belt_objects.robot.json.gz",
+   "position": [
+    0.0,
+    0.0,
+    0.75
+   ],
+   "joints": "@cell.objects",
+   "angle_units": "rad"
+  },
+  {
+   "id": "belt",
+   "model": "models/conveyor_belt.glb",
+   "up": "z",
+   "position": [
+    0.0,
+    0.0,
+    0.75
+   ],
+   "materials": {
+    "belt": {
+     "scroll": [
+      {
+       "expr": "@cell.travel / 0.397365"
+      },
+      0
+     ]
+    }
+   }
+  },
+  {
+   "id": "frame",
+   "model": "models/conveyor_frame.glb",
+   "up": "z",
+   "position": [
+    0.0,
+    0.0,
+    0.75
+   ]
+  },
+  {
+   "id": "bin_floor",
+   "shape": "box",
+   "position": [
+    -0.42,
+    -0.12,
+    0.744
+   ],
+   "size": [
+    0.26,
+    0.2,
+    0.012
+   ],
+   "color": "#2f6db5"
+  },
+  {
+   "id": "bin_w1",
+   "shape": "box",
+   "position": [
+    -0.295,
+    -0.12,
+    0.8
+   ],
+   "size": [
+    0.01,
+    0.2,
+    0.1
+   ],
+   "color": "#3a7fd0"
+  },
+  {
+   "id": "bin_w2",
+   "shape": "box",
+   "position": [
+    -0.545,
+    -0.12,
+    0.8
+   ],
+   "size": [
+    0.01,
+    0.2,
+    0.1
+   ],
+   "color": "#3a7fd0"
+  },
+  {
+   "id": "bin_w3",
+   "shape": "box",
+   "position": [
+    -0.42,
+    -0.025,
+    0.8
+   ],
+   "size": [
+    0.24,
+    0.01,
+    0.1
+   ],
+   "color": "#3a7fd0"
+  },
+  {
+   "id": "bin_w4",
+   "shape": "box",
+   "position": [
+    -0.42,
+    -0.215,
+    0.8
+   ],
+   "size": [
+    0.24,
+    0.01,
+    0.1
+   ],
+   "color": "#3a7fd0"
+  },
+  {
+   "id": "bin_stand",
+   "shape": "box",
+   "position": [
+    -0.42,
+    -0.12,
+    0.37
+   ],
+   "size": [
+    0.24,
+    0.18,
+    0.74
+   ],
+   "color": "#4a4f57"
+  },
+  {
+   "id": "pedestal",
+   "shape": "box",
+   "position": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "size": [
+    0.18,
+    0.18,
+    1.0
+   ],
+   "color": "#3a3f47"
+  },
+  {
+   "id": "camera_mount",
+   "model": "models/camera_mount.glb",
+   "up": "z",
+   "position": [
+    0.24,
+    1.12,
+    1.53
+   ]
+  },
+  {
+   "id": "camera_yoke",
+   "model": "models/camera_yoke.glb",
+   "up": "z",
+   "position": [
+    0.24,
+    1.12,
+    1.53
+   ]
+  },
+  {
+   "id": "camera_head",
+   "model": "models/camera_head.glb",
+   "up": "z",
+   "position": [
+    0.24,
+    1.12,
+    1.53
+   ]
+  },
+  {
+   "id": "camera_pole",
+   "model": "models/camera_pole.glb",
+   "up": "z",
+   "position": [
+    0.24,
+    1.3303,
+    0.012
+   ]
+  },
+  {
+   "id": "camera_base",
+   "model": "models/camera_base.glb",
+   "up": "z",
+   "position": [
+    0.24,
+    1.3303,
+    0
+   ]
+  }
+ ],
+ "sounds": [
+  {
+   "id": "belt_motor",
+   "sound": "models/belt_hum.wav",
+   "volume": {
+    "expr": "0.05 * clamp(@cell.belt_on or 0, 0, 1)"
+   }
+  },
+  {
+   "id": "servos",
+   "sound": "models/servo.wav",
+   "volume": {
+    "expr": "clamp((@cell.servo or 0) * 0.25, 0, 0.15)"
+   }
+  },
+  {
+   "id": "rub",
+   "sound": "models/rub.wav",
+   "volume": {
+    "expr": "0.35 * (@cell.rub or 0)"
+   }
+  },
+  {
+   "id": "drop_belt",
+   "sound": "models/drop_belt.wav",
+   "on": {
+    "expr": "(@cell.drop_belt or 0) > 0"
+   },
+   "volume": 0.55
+  },
+  {
+   "id": "drop_bin",
+   "sound": "models/drop_bin.wav",
+   "on": {
+    "expr": "(@cell.drop_bin or 0) > 0"
+   },
+   "volume": 0.8
+  }
+ ],
+ "cameras": [
+  {
+   "id": "cell",
+   "type": "orbit",
+   "position": [
+    1.7,
+    -1.585,
+    1.85
+   ],
+   "look_at": [
+    0.1,
+    0.315,
+    0.75
+   ]
+  }
+ ],
+ "start": "cell",
+ "overlay": [
+  {
+   "type": "events",
+   "at": "top-right",
+   "count": 4
+  }
+ ]
+}

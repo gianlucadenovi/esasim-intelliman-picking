@@ -1,0 +1,273 @@
+{
+    "esasim": {
+        "kind": "blueprint",
+        "flow_id": 150
+    },
+    "name": "1 · Learn to see",
+    "description": "The camera next to the robot learns to find the object on the belt: where it is, how big, which way it lies; checked on objects it never saw.",
+    "published_version": 3,
+    "updated": "2026-12-01 20:04:49",
+    "graph": {
+        "nodes": [
+            {
+                "id": "robot",
+                "type": "project-assets",
+                "x": -460,
+                "y": 60,
+                "params": {
+                    "files": "ur5e_visual_parts.npz"
+                },
+                "title": "The UR5e's shapes (what the camera sees)"
+            },
+            {
+                "id": "learn",
+                "type": "ws-intelliman-picking-ur-4-finger-gripp",
+                "x": -140,
+                "y": -40,
+                "params": {
+                    "mode": "Learn to see",
+                    "accelerator": "NVIDIA GPU",
+                    "worlds": 1024,
+                    "minutes": 40,
+                    "training": "Continue",
+                    "belt_drawing": "Flat colours (3D file)",
+                    "seed": 1
+                },
+                "title": "Learn to see",
+                "dest": {
+                    "location": 9,
+                    "name": "intelliman-networks",
+                    "folder": "",
+                    "live": true,
+                    "move": false,
+                    "ports": [
+                        "policy"
+                    ]
+                },
+                "keep": {
+                    "folder": "policies",
+                    "ports": [
+                        "policy",
+                        "curve"
+                    ]
+                }
+            },
+            {
+                "id": "tel_robot",
+                "type": "telemetry",
+                "x": 280,
+                "y": -60,
+                "params": {
+                    "interval": 0.5,
+                    "channels": "cell,events,camera_picture,train",
+                    "keep": 300
+                },
+                "title": "Cell and camera"
+            },
+            {
+                "id": "tel_train",
+                "type": "telemetry",
+                "x": 280,
+                "y": 160,
+                "params": {
+                    "interval": 1,
+                    "channels": "train",
+                    "keep": 4000
+                },
+                "title": "Learning curve"
+            },
+            {
+                "id": "view",
+                "type": "scene-3d",
+                "x": 760,
+                "y": -220,
+                "params": {
+                    "scene": "models/cell.scene.json",
+                    "quality": "high",
+                    "overlay": true,
+                    "controls": "button Finish now",
+                    "control_channel": "control"
+                },
+                "title": "The cell (3D)"
+            },
+            {
+                "id": "camview",
+                "type": "ws-camera-picture",
+                "x": 1100,
+                "y": -62,
+                "params": {
+                    "channel": "camera_picture",
+                    "pixels": "smooth"
+                },
+                "title": "What the camera sees"
+            },
+            {
+                "id": "err",
+                "type": "chart",
+                "x": 760,
+                "y": 270,
+                "params": {
+                    "kind": "line",
+                    "x": "minutes",
+                    "y": "centre_cm,test_centre_cm,size_cm,test_size_cm",
+                    "channel": "train",
+                    "ymin": "0",
+                    "title": "Centre and size error (cm): training objects and new objects"
+                },
+                "title": "How far off"
+            },
+            {
+                "id": "yaw",
+                "type": "chart",
+                "x": 760,
+                "y": 500,
+                "params": {
+                    "kind": "line",
+                    "x": "minutes",
+                    "y": "yaw_deg,test_yaw_deg",
+                    "channel": "train",
+                    "ymin": "0",
+                    "title": "Long-axis error (degrees)"
+                },
+                "title": "Which way it lies"
+            },
+            {
+                "id": "numbers",
+                "type": "gauge-view",
+                "x": 1100,
+                "y": 160,
+                "params": {
+                    "fields": "train.test_centre_cm,train.test_size_cm,train.test_yaw_deg,train.seen_pct,train.images_k,train.minutes",
+                    "style": "number",
+                    "decimals": 1
+                },
+                "title": "Learning"
+            }
+        ],
+        "edges": [
+            {
+                "id": "robot.files>learn.policy",
+                "from": {
+                    "node": "robot",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "learn",
+                    "port": "policy"
+                }
+            },
+            {
+                "id": "learn.telemetry>tel_robot.from",
+                "from": {
+                    "node": "learn",
+                    "port": "telemetry"
+                },
+                "to": {
+                    "node": "tel_robot",
+                    "port": "from"
+                }
+            },
+            {
+                "id": "learn.telemetry>tel_train.from",
+                "from": {
+                    "node": "learn",
+                    "port": "telemetry"
+                },
+                "to": {
+                    "node": "tel_train",
+                    "port": "from"
+                }
+            },
+            {
+                "id": "tel_robot.stream>view.data",
+                "from": {
+                    "node": "tel_robot",
+                    "port": "stream"
+                },
+                "to": {
+                    "node": "view",
+                    "port": "data"
+                }
+            },
+            {
+                "id": "tel_robot.stream>camview.images",
+                "from": {
+                    "node": "tel_robot",
+                    "port": "stream"
+                },
+                "to": {
+                    "node": "camview",
+                    "port": "images"
+                }
+            },
+            {
+                "id": "tel_train.stream>err.data",
+                "from": {
+                    "node": "tel_train",
+                    "port": "stream"
+                },
+                "to": {
+                    "node": "err",
+                    "port": "data"
+                }
+            },
+            {
+                "id": "tel_train.stream>yaw.data",
+                "from": {
+                    "node": "tel_train",
+                    "port": "stream"
+                },
+                "to": {
+                    "node": "yaw",
+                    "port": "data"
+                }
+            },
+            {
+                "id": "tel_train.stream>numbers.data",
+                "from": {
+                    "node": "tel_train",
+                    "port": "stream"
+                },
+                "to": {
+                    "node": "numbers",
+                    "port": "data"
+                }
+            }
+        ],
+        "notes": [],
+        "dash": {
+            "items": {
+                "err": {
+                    "x": 6,
+                    "y": 8,
+                    "w": 6,
+                    "h": 8
+                },
+                "yaw": {
+                    "x": 6,
+                    "y": 16,
+                    "w": 6,
+                    "h": 8
+                },
+                "numbers": {
+                    "x": 0,
+                    "y": 21,
+                    "w": 6,
+                    "h": 3
+                },
+                "view": {
+                    "x": 0,
+                    "y": 0,
+                    "w": 6,
+                    "h": 21
+                },
+                "camview": {
+                    "x": 6,
+                    "y": 0,
+                    "w": 6,
+                    "h": 8
+                }
+            }
+        }
+    }
+}

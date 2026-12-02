@@ -1,0 +1,256 @@
+{
+    "esasim": {
+        "kind": "blueprint",
+        "flow_id": 157
+    },
+    "name": "6 · Apples from the tree",
+    "description": "The UR5e with the IntelliMan gripper picks apples off a trellis: level approach, the four fingers wrapped round each apple, a straight pull that breaks its stem, then into the tote.",
+    "published_version": 5,
+    "updated": "2026-12-02 04:44:17",
+    "graph": {
+        "nodes": [
+            {
+                "id": "src",
+                "type": "project-assets",
+                "x": -560,
+                "y": 40,
+                "params": {
+                    "files": "models/apple_tree_source.npz, models/orchard.py"
+                },
+                "title": "Your tree and the orchard's source"
+            },
+            {
+                "id": "pick",
+                "type": "ws-intelliman-picking-ur-4-finger-gripp",
+                "x": -140,
+                "y": 40,
+                "params": {
+                    "mode": "Apples: pick from the tree",
+                    "accelerator": "CPU",
+                    "minutes": 30,
+                    "pace": 1,
+                    "seed": 1
+                },
+                "title": "Pick the apples (mobile picker)"
+            },
+            {
+                "id": "tel",
+                "type": "telemetry",
+                "x": 300,
+                "y": 132,
+                "params": {
+                    "interval": 0.16,
+                    "channels": "tree,events,apples,camera_picture,pile",
+                    "keep": 300
+                },
+                "title": "Live orchard"
+            },
+            {
+                "id": "view",
+                "type": "scene-3d",
+                "x": 760,
+                "y": -200,
+                "params": {
+                    "scene": "models/orchard.scene.json",
+                    "quality": "high",
+                    "overlay": true,
+                    "controls": "button Finish now",
+                    "control_channel": "control"
+                },
+                "title": "The orchard (3D)"
+            },
+            {
+                "id": "camview",
+                "type": "ws-camera-picture",
+                "x": 1100,
+                "y": -200,
+                "params": {
+                    "channel": "camera_picture",
+                    "pixels": "smooth"
+                },
+                "title": "The rover's camera"
+            },
+            {
+                "id": "forces",
+                "type": "gauge-view",
+                "x": 760,
+                "y": 240,
+                "params": {
+                    "fields": "tree.stem_n,tree.grip_n",
+                    "style": "bar",
+                    "min": 0,
+                    "max": 70,
+                    "unit": "N",
+                    "decimals": 1
+                },
+                "title": "Pull on the stem, grip on the apple"
+            },
+            {
+                "id": "bend",
+                "type": "gauge-view",
+                "x": 1100,
+                "y": 240,
+                "params": {
+                    "fields": "tree.branch_cm",
+                    "style": "bar",
+                    "min": 0,
+                    "max": 15,
+                    "unit": "cm",
+                    "decimals": 1
+                },
+                "title": "How far the branch bends"
+            },
+            {
+                "id": "score",
+                "type": "gauge-view",
+                "x": 760,
+                "y": 20,
+                "params": {
+                    "fields": "apples.picked,apples.in_crate,apples.in_crate_pct,apples.mean_detach_N,apples.seconds_per_apple",
+                    "style": "number",
+                    "decimals": 1
+                },
+                "title": "Apples"
+            },
+            {
+                "id": "table",
+                "type": "table-view",
+                "x": 300,
+                "y": -99,
+                "params": [],
+                "title": "Each apple"
+            }
+        ],
+        "edges": [
+            {
+                "id": "src.files>pick.policy",
+                "from": {
+                    "node": "src",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "pick",
+                    "port": "policy"
+                }
+            },
+            {
+                "id": "pick.telemetry>tel.from",
+                "from": {
+                    "node": "pick",
+                    "port": "telemetry"
+                },
+                "to": {
+                    "node": "tel",
+                    "port": "from"
+                }
+            },
+            {
+                "id": "tel.stream>view.data",
+                "from": {
+                    "node": "tel",
+                    "port": "stream"
+                },
+                "to": {
+                    "node": "view",
+                    "port": "data"
+                }
+            },
+            {
+                "id": "tel.stream>camview.images",
+                "from": {
+                    "node": "tel",
+                    "port": "stream"
+                },
+                "to": {
+                    "node": "camview",
+                    "port": "images"
+                }
+            },
+            {
+                "id": "tel.stream>forces.data",
+                "from": {
+                    "node": "tel",
+                    "port": "stream"
+                },
+                "to": {
+                    "node": "forces",
+                    "port": "data"
+                }
+            },
+            {
+                "id": "tel.stream>bend.data",
+                "from": {
+                    "node": "tel",
+                    "port": "stream"
+                },
+                "to": {
+                    "node": "bend",
+                    "port": "data"
+                }
+            },
+            {
+                "id": "tel.stream>score.data",
+                "from": {
+                    "node": "tel",
+                    "port": "stream"
+                },
+                "to": {
+                    "node": "score",
+                    "port": "data"
+                }
+            },
+            {
+                "id": "pick.curve>table.data",
+                "from": {
+                    "node": "pick",
+                    "port": "curve"
+                },
+                "to": {
+                    "node": "table",
+                    "port": "data"
+                }
+            }
+        ],
+        "notes": [],
+        "dash": {
+            "items": {
+                "view": {
+                    "x": 0,
+                    "y": 0,
+                    "w": 6,
+                    "h": 24
+                },
+                "forces": {
+                    "x": 6,
+                    "y": 7,
+                    "w": 6,
+                    "h": 3
+                },
+                "score": {
+                    "x": 6,
+                    "y": 10,
+                    "w": 6,
+                    "h": 3
+                },
+                "table": {
+                    "x": 6,
+                    "y": 0,
+                    "w": 6,
+                    "h": 7
+                },
+                "camview": {
+                    "x": 6,
+                    "y": 13,
+                    "w": 6,
+                    "h": 7
+                },
+                "bend": {
+                    "x": 6,
+                    "y": 20,
+                    "w": 4,
+                    "h": 5
+                }
+            }
+        }
+    }
+}

@@ -7,9 +7,80 @@
     "name": "IntelliMan Picking",
     "description": "A UR arm with the IntelliMan four-finger gripper (compliant belt fingers, tactile pads) learns to see fruit coming on a conveyor belt, grasp it and put it in a bin, in MuJoCo; then it is tested on objects it never saw.",
     "type": "robotics",
-    "cover": "c2",
-    "cover_file": "assets/cover.svg",
-    "readme": null,
-    "blueprints": [],
-    "blocks": []
+    "cover": "upload",
+    "cover_file": "assets/cover.jpg",
+    "readme": "README.md",
+    "blueprints": [
+        {
+            "name": "1 · Learn to see",
+            "file": "blueprints/1-learn-to-see.json",
+            "published_version": 3,
+            "nodes": 9
+        },
+        {
+            "name": "2 · Learn to reach",
+            "file": "blueprints/2-learn-to-reach.json",
+            "published_version": 2,
+            "nodes": 11
+        },
+        {
+            "name": "3 · Learn to grasp",
+            "file": "blueprints/3-learn-to-grasp.json",
+            "published_version": 1,
+            "nodes": 10
+        },
+        {
+            "name": "4 · Learn to place",
+            "file": "blueprints/4-learn-to-place.json",
+            "published_version": 1,
+            "nodes": 10
+        },
+        {
+            "name": "5 · Test with new objects",
+            "file": "blueprints/5-test-with-new-objects.json",
+            "published_version": 3,
+            "nodes": 9
+        },
+        {
+            "name": "6 · Apples from the tree",
+            "file": "blueprints/6-apples-from-the-tree.json",
+            "published_version": 5,
+            "nodes": 9
+        },
+        {
+            "name": "Maintenance · Check the arm's meshes",
+            "file": "blueprints/maintenance-check-the-arm-s-meshes.json",
+            "published_version": 1,
+            "nodes": 2
+        },
+        {
+            "name": "Maintenance · Rebuild the 3D models",
+            "file": "blueprints/maintenance-rebuild-the-3d-models.json",
+            "published_version": 5,
+            "nodes": 6
+        },
+        {
+            "name": "Maintenance · Rebuild the orchard models",
+            "file": "blueprints/maintenance-rebuild-the-orchard-models.json",
+            "published_version": 3,
+            "nodes": 2
+        }
+    ],
+    "blocks": [
+        {
+            "id": "ws-intelliman-picking-ur-4-finger-gripp",
+            "version": 49,
+            "name": "IntelliMan picking (UR + 4-finger gripper)"
+        },
+        {
+            "id": "ws-camera-picture",
+            "version": 1,
+            "name": "Camera picture"
+        },
+        {
+            "id": "ws-intelliman-arm-mesh-check",
+            "version": 3,
+            "name": "IntelliMan · arm mesh check"
+        }
+    ]
 }

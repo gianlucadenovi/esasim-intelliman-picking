@@ -1,0 +1,51 @@
+{
+    "id": "ws-intelliman-arm-mesh-check",
+    "version": "1",
+    "name": "IntelliMan · arm mesh check",
+    "category": "My blocks",
+    "icon": "eye",
+    "side": "backend",
+    "customizable": true,
+    "summary": "Reports the UR 3MF's parts and renders the arm shaded three ways (raw, current pipeline, candidate fix).",
+    "help": "",
+    "inputs": [
+        {
+            "id": "in",
+            "label": "The UR's 3MF",
+            "type": "files",
+            "many": true,
+            "formats": [
+                "3mf"
+            ]
+        }
+    ],
+    "outputs": [
+        {
+            "id": "files",
+            "label": "Renders",
+            "type": "files",
+            "formats": [
+                "png"
+            ]
+        },
+        {
+            "id": "result",
+            "label": "Result",
+            "type": "metrics",
+            "formats": [
+                "json"
+            ]
+        }
+    ],
+    "params": [],
+    "hardware": [
+        "cpu"
+    ],
+    "packages": [
+        "numpy",
+        "pillow"
+    ],
+    "esasim": {
+        "version": 3
+    }
+}

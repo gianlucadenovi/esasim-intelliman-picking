@@ -1,0 +1,339 @@
+{
+    "esasim": {
+        "kind": "blueprint",
+        "flow_id": 154
+    },
+    "name": "2 · Learn to reach",
+    "description": "The hand learns to meet the object on the moving belt: grasp point on it, palm down, turned across it, moving with the belt.",
+    "published_version": 2,
+    "updated": "2026-12-01 20:06:34",
+    "graph": {
+        "nodes": [
+            {
+                "id": "robot",
+                "type": "project-assets",
+                "x": -520,
+                "y": -42,
+                "params": {
+                    "files": "ur5e_visual_parts.npz"
+                },
+                "title": "The UR5e's shapes (what the camera sees)"
+            },
+            {
+                "id": "learn",
+                "type": "ws-intelliman-picking-ur-4-finger-gripp",
+                "x": -140,
+                "y": -40,
+                "params": {
+                    "mode": "Learn to reach",
+                    "accelerator": "NVIDIA GPU",
+                    "worlds": 1024,
+                    "minutes": 60,
+                    "training": "Continue",
+                    "live_cell": "No",
+                    "replay_every": 0,
+                    "belt_drawing": "Flat colours (3D file)",
+                    "seed": 1
+                },
+                "title": "Learn to reach",
+                "dest": {
+                    "location": 9,
+                    "name": "intelliman-networks",
+                    "folder": "",
+                    "live": true,
+                    "move": false,
+                    "ports": [
+                        "policy"
+                    ]
+                },
+                "keep": {
+                    "folder": "policies",
+                    "ports": [
+                        "policy",
+                        "curve"
+                    ]
+                }
+            },
+            {
+                "id": "tel_robot",
+                "type": "telemetry",
+                "x": 280,
+                "y": -60,
+                "params": {
+                    "interval": 0.5,
+                    "channels": "cell,events,camera_picture,train,touch",
+                    "keep": 300
+                },
+                "title": "Episodes for the view"
+            },
+            {
+                "id": "tel_train",
+                "type": "telemetry",
+                "x": 280,
+                "y": 160,
+                "params": {
+                    "interval": 1,
+                    "channels": "train",
+                    "keep": 4000
+                },
+                "title": "Learning curve"
+            },
+            {
+                "id": "view",
+                "type": "scene-3d",
+                "x": 660,
+                "y": -400,
+                "params": {
+                    "scene": "models/cell.scene.json",
+                    "quality": "high",
+                    "overlay": true,
+                    "controls": "button Finish now",
+                    "control_channel": "control"
+                },
+                "title": "The cell (3D)"
+            },
+            {
+                "id": "camview",
+                "type": "ws-camera-picture",
+                "x": 1100,
+                "y": -360,
+                "params": {
+                    "channel": "camera_picture",
+                    "pixels": "smooth"
+                },
+                "title": "What the camera sees"
+            },
+            {
+                "id": "touchg",
+                "type": "gauge-view",
+                "x": 1100,
+                "y": -101,
+                "params": {
+                    "fields": "touch.f1_n,touch.f2_n,touch.f3_n,touch.f4_n,touch.pads_n,touch.belts_n,touch.grip_n",
+                    "style": "bar",
+                    "min": 0,
+                    "max": 40,
+                    "unit": "N",
+                    "decimals": 1
+                },
+                "title": "Force per finger (pad + belt), pads, belts"
+            },
+            {
+                "id": "success",
+                "type": "chart",
+                "x": 780,
+                "y": 36,
+                "params": {
+                    "kind": "line",
+                    "x": "minutes",
+                    "y": "imitation_success,success,failed",
+                    "channel": "train",
+                    "ymin": "0",
+                    "ymax": "100",
+                    "title": "Reached (%): while learning from demonstrations, then all; lost (%)"
+                },
+                "title": "Success"
+            },
+            {
+                "id": "dist",
+                "type": "chart",
+                "x": 1100,
+                "y": 220,
+                "params": {
+                    "kind": "line",
+                    "x": "minutes",
+                    "y": "end_dist_cm",
+                    "channel": "train",
+                    "ymin": "0",
+                    "title": "Where the hand ends, from the grasp point (cm)"
+                },
+                "title": "How close"
+            },
+            {
+                "id": "reward",
+                "type": "chart",
+                "x": 1100,
+                "y": 440,
+                "params": {
+                    "kind": "line",
+                    "x": "minutes",
+                    "y": "reward",
+                    "channel": "train",
+                    "title": "Return per episode"
+                },
+                "title": "Reward"
+            },
+            {
+                "id": "numbers",
+                "type": "gauge-view",
+                "x": 780,
+                "y": 560,
+                "params": {
+                    "fields": "train.success,train.end_dist_cm,train.episode_s,train.steps_m,train.steps_per_s,train.minutes",
+                    "style": "number",
+                    "decimals": 1
+                },
+                "title": "Learning"
+            }
+        ],
+        "edges": [
+            {
+                "id": "robot.files>learn.policy",
+                "from": {
+                    "node": "robot",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "learn",
+                    "port": "policy"
+                }
+            },
+            {
+                "id": "learn.telemetry>tel_robot.from",
+                "from": {
+                    "node": "learn",
+                    "port": "telemetry"
+                },
+                "to": {
+                    "node": "tel_robot",
+                    "port": "from"
+                }
+            },
+            {
+                "id": "learn.telemetry>tel_train.from",
+                "from": {
+                    "node": "learn",
+                    "port": "telemetry"
+                },
+                "to": {
+                    "node": "tel_train",
+                    "port": "from"
+                }
+            },
+            {
+                "id": "tel_robot.stream>view.data",
+                "from": {
+                    "node": "tel_robot",
+                    "port": "stream"
+                },
+                "to": {
+                    "node": "view",
+                    "port": "data"
+                }
+            },
+            {
+                "id": "tel_robot.stream>camview.images",
+                "from": {
+                    "node": "tel_robot",
+                    "port": "stream"
+                },
+                "to": {
+                    "node": "camview",
+                    "port": "images"
+                }
+            },
+            {
+                "id": "tel_robot.stream>touchg.data",
+                "from": {
+                    "node": "tel_robot",
+                    "port": "stream"
+                },
+                "to": {
+                    "node": "touchg",
+                    "port": "data"
+                }
+            },
+            {
+                "id": "tel_train.stream>success.data",
+                "from": {
+                    "node": "tel_train",
+                    "port": "stream"
+                },
+                "to": {
+                    "node": "success",
+                    "port": "data"
+                }
+            },
+            {
+                "id": "tel_train.stream>dist.data",
+                "from": {
+                    "node": "tel_train",
+                    "port": "stream"
+                },
+                "to": {
+                    "node": "dist",
+                    "port": "data"
+                }
+            },
+            {
+                "id": "tel_train.stream>reward.data",
+                "from": {
+                    "node": "tel_train",
+                    "port": "stream"
+                },
+                "to": {
+                    "node": "reward",
+                    "port": "data"
+                }
+            },
+            {
+                "id": "tel_train.stream>numbers.data",
+                "from": {
+                    "node": "tel_train",
+                    "port": "stream"
+                },
+                "to": {
+                    "node": "numbers",
+                    "port": "data"
+                }
+            }
+        ],
+        "notes": [],
+        "dash": {
+            "items": {
+                "view": {
+                    "x": 0,
+                    "y": 0,
+                    "w": 6,
+                    "h": 21
+                },
+                "success": {
+                    "x": 6,
+                    "y": 7,
+                    "w": 6,
+                    "h": 6
+                },
+                "dist": {
+                    "x": 6,
+                    "y": 13,
+                    "w": 6,
+                    "h": 5
+                },
+                "reward": {
+                    "x": 6,
+                    "y": 18,
+                    "w": 6,
+                    "h": 6
+                },
+                "numbers": {
+                    "x": 0,
+                    "y": 21,
+                    "w": 6,
+                    "h": 3
+                },
+                "camview": {
+                    "x": 6,
+                    "y": 0,
+                    "w": 3,
+                    "h": 7
+                },
+                "touchg": {
+                    "x": 9,
+                    "y": 0,
+                    "w": 3,
+                    "h": 7
+                }
+            }
+        }
+    }
+}

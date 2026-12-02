@@ -1,0 +1,59 @@
+{
+    "esasim": {
+        "kind": "blueprint",
+        "flow_id": 158
+    },
+    "name": "Maintenance · Rebuild the orchard models",
+    "description": "The apple tree (from your 3D model: models/apple_tree_source.npz), the rover, the raised bed and orchard.scene.json, into the project's assets.",
+    "published_version": 3,
+    "updated": "2026-12-02 03:40:23",
+    "graph": {
+        "nodes": [
+            {
+                "id": "src",
+                "type": "project-assets",
+                "x": -200,
+                "y": 40,
+                "params": {
+                    "files": "models/apple_tree_source.npz, models/orchard.py"
+                },
+                "title": "Your tree and the orchard's source"
+            },
+            {
+                "id": "orchard",
+                "type": "ws-intelliman-picking-ur-4-finger-gripp",
+                "x": 220,
+                "y": 40,
+                "params": {
+                    "mode": "Apples: make the 3D models",
+                    "accelerator": "CPU",
+                    "seed": 1
+                },
+                "title": "The orchard's 3D models",
+                "keep": {
+                    "folder": "models",
+                    "ports": [
+                        "models"
+                    ]
+                }
+            }
+        ],
+        "edges": [
+            {
+                "id": "src.files>orchard.policy",
+                "from": {
+                    "node": "src",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "orchard",
+                    "port": "policy"
+                }
+            }
+        ],
+        "notes": [],
+        "dash": {
+            "items": []
+        }
+    }
+}
