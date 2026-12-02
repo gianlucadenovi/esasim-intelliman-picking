@@ -1,0 +1,389 @@
+{
+    "esasim": {
+        "kind": "files",
+        "version": 1
+    },
+    "release": null,
+    "datasets": [],
+    "assets": [
+        {
+            "path": "covers/preview-64.webp",
+            "size": 32146,
+            "sha256": "8a61d9261dab12af3404495401ffeb853a14642a60beac0e766a0c69d8189163",
+            "zip": "assets/covers/preview-64.webp",
+            "in": "repo"
+        },
+        {
+            "path": "intelliman_gripper_parts.npz",
+            "size": 231279,
+            "sha256": "d91a06173c3abf0e594478a6b57589278defd1c6dcccc10e0374e76cd5da0dad",
+            "zip": "assets/intelliman_gripper_parts.npz",
+            "in": "repo"
+        },
+        {
+            "path": "models/apple.glb",
+            "size": 375336,
+            "sha256": "4b848b414b196ed29834ec2142bf63c5cfda61ea8d6041cbbfc67f474e2331f4",
+            "zip": "assets/models/apple.glb",
+            "in": "repo"
+        },
+        {
+            "path": "models/apple_crate.wav",
+            "size": 39734,
+            "sha256": "bdc5db0a9c915a6d5a27120f7355a8187000e653d901ee343aa51880dde2fb0e",
+            "zip": "assets/models/apple_crate.wav",
+            "in": "repo"
+        },
+        {
+            "path": "models/apple_pull.wav",
+            "size": 41056,
+            "sha256": "c25853b1644fa10c0988ad6cfd3810831357a332b2b61f7fc16fea4643435bbf",
+            "zip": "assets/models/apple_pull.wav",
+            "in": "repo"
+        },
+        {
+            "path": "models/apple_snap.wav",
+            "size": 39734,
+            "sha256": "127557df6b8fe76d8e6acd06ebdd5fabb9fa88a6f135193c8a3b0dfae214b277",
+            "zip": "assets/models/apple_snap.wav",
+            "in": "repo"
+        },
+        {
+            "path": "models/apple_thud.wav",
+            "size": 26504,
+            "sha256": "fb550a9e5bbcf3f3d828058cd453ba1f6d8a990a7fed657edb2f95b32efa8c5f",
+            "zip": "assets/models/apple_thud.wav",
+            "in": "repo"
+        },
+        {
+            "path": "models/apple_tree.glb",
+            "size": 11012016,
+            "sha256": "dde04bee64550db16ccc55ff66b63123dce54a5a992c6d538e8e18585cfdc5ef",
+            "zip": "assets/models/apple_tree.glb",
+            "in": "repo"
+        },
+        {
+            "path": "models/apple_tree_source.npz",
+            "size": 200869,
+            "sha256": "65746a0125ec87cd5bf7932c38b7dc8d8f988f8a647f549f9ddd02be96846a6d",
+            "zip": "assets/models/apple_tree_source.npz",
+            "in": "repo"
+        },
+        {
+            "path": "models/arm_joint.wav",
+            "size": 88244,
+            "sha256": "49e0022940cefb460f1d1de4517c1fc405071be3ff3cc6920f5ebe26ce7c150c",
+            "zip": "assets/models/arm_joint.wav",
+            "in": "repo"
+        },
+        {
+            "path": "models/belt_hum.wav",
+            "size": 256044,
+            "sha256": "594b2732328c0d04357ceaeec01159f2e38ef120e938ba366aa77920f790090c",
+            "zip": "assets/models/belt_hum.wav",
+            "in": "repo"
+        },
+        {
+            "path": "models/belt_objects.robot.json.gz",
+            "size": 76427,
+            "sha256": "1bd471e2eb0cbc3932d8778ddcfc8fc622bb2f5b4a06671f247a6466fbff302c",
+            "zip": "assets/models/belt_objects.robot.json.gz",
+            "in": "repo"
+        },
+        {
+            "path": "models/birds.wav",
+            "size": 1536044,
+            "sha256": "21acda67923b504aacf589521275f566a366ae97f893665b369f08e5343e3451",
+            "zip": "assets/models/birds.wav",
+            "in": "repo"
+        },
+        {
+            "path": "models/branch_hit.wav",
+            "size": 40616,
+            "sha256": "30fedeb777861dc81a1417480d23a4874b0fc838bb92933c9f5a5c507ec3432b",
+            "zip": "assets/models/branch_hit.wav",
+            "in": "repo"
+        },
+        {
+            "path": "models/breeze.wav",
+            "size": 529244,
+            "sha256": "6e7925720a9847424c03d7d16723cfab74ad3a47aa02c14ee078c0100dc1833c",
+            "zip": "assets/models/breeze.wav",
+            "in": "repo"
+        },
+        {
+            "path": "models/butterfly.glb",
+            "size": 1714612,
+            "sha256": "363ee9c43eb58d0deb5b4c260607a8c1738f2bc5f88b7882c4669b076626e0ca",
+            "zip": "assets/models/butterfly.glb",
+            "in": "repo"
+        },
+        {
+            "path": "models/camera_base.glb",
+            "size": 3020,
+            "sha256": "c44fff536ab9e0577087e40f39d79685e051aeaa2148c6b50c6a581214b38cd3",
+            "zip": "assets/models/camera_base.glb",
+            "in": "repo"
+        },
+        {
+            "path": "models/camera_head.glb",
+            "size": 5775384,
+            "sha256": "3276471cc5a416dc628606398a97874eeb741e341c4f0ed444aa6caf8bbada1a",
+            "zip": "assets/models/camera_head.glb",
+            "in": "repo"
+        },
+        {
+            "path": "models/camera_mount.glb",
+            "size": 5775392,
+            "sha256": "3a5d956069e66e601384514fea8cb2accc11815bde8b9b40e427854c5028dacc",
+            "zip": "assets/models/camera_mount.glb",
+            "in": "repo"
+        },
+        {
+            "path": "models/camera_pole.glb",
+            "size": 8876,
+            "sha256": "e66fbb5fddb7ce471db50b70d8bdbf5700416cd55dcaafc116fd80be640ef11f",
+            "zip": "assets/models/camera_pole.glb",
+            "in": "repo"
+        },
+        {
+            "path": "models/camera_yoke.glb",
+            "size": 5775364,
+            "sha256": "44ba6069d418dc98bd28aeae90d7593d31eacf67e48446fc4c37b616c6a94fe8",
+            "zip": "assets/models/camera_yoke.glb",
+            "in": "repo"
+        },
+        {
+            "path": "models/cell.scene.json",
+            "size": 4598,
+            "sha256": "bdbd2b774fa62ec18fce5e9b7f8cf5a76f7633c4abeb5bdfec12c4ea41492f31",
+            "zip": "assets/models/cell.scene.json",
+            "in": "repo"
+        },
+        {
+            "path": "models/conveyor_belt.glb",
+            "size": 1052320,
+            "sha256": "61c396b87cc0e3ef146485c3fd6beeb96a8d57ca120479c081afe5bddab26eed",
+            "zip": "assets/models/conveyor_belt.glb",
+            "in": "repo"
+        },
+        {
+            "path": "models/conveyor_frame.glb",
+            "size": 8702928,
+            "sha256": "937f194c523f3de83fb85a0e0de33e1ed7aa1f66b0b39a800389d617cce8ddec",
+            "zip": "assets/models/conveyor_frame.glb",
+            "in": "repo"
+        },
+        {
+            "path": "models/drop_belt.wav",
+            "size": 9644,
+            "sha256": "897826190ae7e1dc6360e17cd8ac131e4221e5e94825ca9fa903d2d5993e5cb6",
+            "zip": "assets/models/drop_belt.wav",
+            "in": "repo"
+        },
+        {
+            "path": "models/drop_bin.wav",
+            "size": 38444,
+            "sha256": "a7fca408ed2057c64eea463e334cc905a9cf32d8f80130c616c64cd45106889c",
+            "zip": "assets/models/drop_bin.wav",
+            "in": "repo"
+        },
+        {
+            "path": "models/eSeries_UR3e.3mf",
+            "size": 615635,
+            "sha256": "f516a998ddf1925beadcd6ca2fc4aebf653170d0544da2fd2093456fdfe6f588",
+            "zip": "assets/models/eSeries_UR3e.3mf",
+            "in": "repo"
+        },
+        {
+            "path": "models/floor.glb",
+            "size": 3101464,
+            "sha256": "f4dca190bd3e44c462c3364100232f3b32cf4c970afbaf72db83909079504905",
+            "zip": "assets/models/floor.glb",
+            "in": "repo"
+        },
+        {
+            "path": "models/game-ready_security_camera.glb",
+            "size": 5775388,
+            "sha256": "3b38eed06f77e536c99ebf821716be66345f474f01173d824b438c4593538933",
+            "zip": "assets/models/game-ready_security_camera.glb",
+            "in": "repo"
+        },
+        {
+            "path": "models/leaves_brush.wav",
+            "size": 70604,
+            "sha256": "98b26cfa5cf7e984c07b40015d48cf8990f18cbb96366637aba7f51b822f9ebe",
+            "zip": "assets/models/leaves_brush.wav",
+            "in": "repo"
+        },
+        {
+            "path": "models/leaves_rustle.wav",
+            "size": 176444,
+            "sha256": "af893485e34c697ad80ba1b2ec67f227748420bccea15327c85427cb599f1c87",
+            "zip": "assets/models/leaves_rustle.wav",
+            "in": "repo"
+        },
+        {
+            "path": "models/leo_rover.glb",
+            "size": 3809388,
+            "sha256": "d2036ddfb6134558da6a291de867ba296f3353d0e5949186ed999c3f619879c9",
+            "zip": "assets/models/leo_rover.glb",
+            "in": "repo"
+        },
+        {
+            "path": "models/orchard.py",
+            "size": 190657,
+            "sha256": "a50f6dd53b4960b0be70bdb662df7448416729a721d3d0a8de50c9079d0300d6",
+            "zip": "assets/models/orchard.py",
+            "in": "repo"
+        },
+        {
+            "path": "models/orchard.scene.json",
+            "size": 250124,
+            "sha256": "35c5a4789e49ba0bb4746f5f83900b2360f6a1581da39423651505f63bb32b84",
+            "zip": "assets/models/orchard.scene.json",
+            "in": "repo"
+        },
+        {
+            "path": "models/orchard_ground.glb",
+            "size": 6258204,
+            "sha256": "dba73871be9af4466c940a4808b26f105654dcc898919b6398efb3757296e316",
+            "zip": "assets/models/orchard_ground.glb",
+            "in": "repo"
+        },
+        {
+            "path": "models/orchard_soundtrack.mp3",
+            "size": 2281872,
+            "sha256": "a40a4fec35e8056a55c0ba22b7e0be697e91fc0eece4613a7fec80551884c880",
+            "zip": "assets/models/orchard_soundtrack.mp3",
+            "in": "repo"
+        },
+        {
+            "path": "models/plastic_crate.glb",
+            "size": 2303748,
+            "sha256": "ff882923794652166807744db3e701b783c9c097a51b17c32eec3643dff9d67e",
+            "zip": "assets/models/plastic_crate.glb",
+            "in": "repo"
+        },
+        {
+            "path": "models/rover.glb",
+            "size": 2146164,
+            "sha256": "81ef5964dc19ff69dbe9d487bc4505b12c630749fc4d6ef1971382ef7ef4b1a7",
+            "zip": "assets/models/rover.glb",
+            "in": "repo"
+        },
+        {
+            "path": "models/rover_motor.wav",
+            "size": 132344,
+            "sha256": "e8bc0c7e47752764721c14232c0c4453d469172ba9980f0b62e436645183bf9b",
+            "zip": "assets/models/rover_motor.wav",
+            "in": "repo"
+        },
+        {
+            "path": "models/rub.wav",
+            "size": 128044,
+            "sha256": "df21be2f630cf7f6afcf69c2ddf775108cd02c8e25e0694912d062f30cea9e6c",
+            "zip": "assets/models/rub.wav",
+            "in": "repo"
+        },
+        {
+            "path": "models/servo.wav",
+            "size": 128044,
+            "sha256": "bfc25cb0a41eb340a990ef1937c8d25c88470360217533496c5a58423f70eb91",
+            "zip": "assets/models/servo.wav",
+            "in": "repo"
+        },
+        {
+            "path": "models/simple_rubber_conveyor.glb",
+            "size": 3080048,
+            "sha256": "4b473efcf9b1a46b7b743a90aaa58df2012317d2092ad2290418550b0d3e439b",
+            "zip": "assets/models/simple_rubber_conveyor.glb",
+            "in": "repo"
+        },
+        {
+            "path": "models/stem_strain.wav",
+            "size": 55168,
+            "sha256": "70f3df2c95738d03ea443b9d51060f84a4d95a2a1a776fd68e1e692dfad9f57b",
+            "zip": "assets/models/stem_strain.wav",
+            "in": "repo"
+        },
+        {
+            "path": "models/ur_intelliman.robot.json.gz",
+            "size": 1452557,
+            "sha256": "0ee9562b0da2a5d950f61770241c489d5b359139cb257a814453eb75c64da32f",
+            "zip": "assets/models/ur_intelliman.robot.json.gz",
+            "in": "repo"
+        },
+        {
+            "path": "policies/grasp.csv",
+            "size": 2012,
+            "sha256": "435116b84204bd2073a17c5f9bfbd9651fc10242b1fecd43320740d88c7cbf1e",
+            "zip": "assets/policies/grasp.csv",
+            "in": "repo"
+        },
+        {
+            "path": "policies/grasp_grasp_20261201_1711_85.pt",
+            "size": 5216421,
+            "sha256": "97aa25bc52be990b6a1fde90b574b1a9fe6d3dc1e93fbb573dd6a3b35dc2a91e",
+            "zip": "assets/policies/grasp_grasp_20261201_1711_85.pt",
+            "in": "repo"
+        },
+        {
+            "path": "policies/grasp_place_20261201_1900_90.pt",
+            "size": 5216421,
+            "sha256": "3d2eb13eb960033ba10e99464a812332651b40531980af4ec76dbdfe41777487",
+            "zip": "assets/policies/grasp_place_20261201_1900_90.pt",
+            "in": "repo"
+        },
+        {
+            "path": "policies/grasp_reach_20261201_1535_75.pt",
+            "size": 5216421,
+            "sha256": "3ac2782cc0d0acf7898a114a6211273baab70b50160481d32e644042fb19eb50",
+            "zip": "assets/policies/grasp_reach_20261201_1535_75.pt",
+            "in": "repo"
+        },
+        {
+            "path": "policies/grasp_see_20261201_1250.pt",
+            "size": 1429733,
+            "sha256": "d897e6447caf56f8ba2ec07a765089d79b897fa95a5239c9c73d5d0e09f9152e",
+            "zip": "assets/policies/grasp_see_20261201_1250.pt",
+            "in": "repo"
+        },
+        {
+            "path": "policies/grasp_see_20261201_1314.pt",
+            "size": 1429733,
+            "sha256": "d897e6447caf56f8ba2ec07a765089d79b897fa95a5239c9c73d5d0e09f9152e",
+            "zip": "assets/policies/grasp_see_20261201_1314.pt",
+            "in": "repo"
+        },
+        {
+            "path": "policies/place.csv",
+            "size": 1785,
+            "sha256": "2ee63ae88a78c254abbcc6d973c9851a8e22ac366ea47c1a25a7141d54bceb49",
+            "zip": "assets/policies/place.csv",
+            "in": "repo"
+        },
+        {
+            "path": "textures/esacode-logo.png",
+            "size": 25614,
+            "sha256": "5165bee68f3a011323761eb87cfae64a9f5076c092c6f27f2627a1a1820c1091",
+            "zip": "assets/textures/esacode-logo.png",
+            "in": "repo"
+        },
+        {
+            "path": "textures/preview (56).webp",
+            "size": 46758,
+            "sha256": "e3438d101166b4be96088718f35e84c3e138bcbda3e7ae28715b4ef329f5358a",
+            "zip": "assets/textures/preview (56).webp",
+            "in": "repo"
+        },
+        {
+            "path": "ur5e_visual_parts.npz",
+            "size": 781650,
+            "sha256": "68b94ce316e5f443e757db632b1c365c46126c2563a3cd0f0eb16634a42f32d2",
+            "zip": "assets/ur5e_visual_parts.npz",
+            "in": "repo"
+        }
+    ],
+    "saved": "2026-12-02T08:28:01+00:00"
+}
